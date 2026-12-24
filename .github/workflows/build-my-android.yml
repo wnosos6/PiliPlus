@@ -45,6 +45,10 @@ jobs:
         shell: pwsh
         run: lib/scripts/build.ps1 android
 
+      - name: Enable coexisting package name (.dev)
+        shell: bash
+        run: echo "dev=true" >> android/gradle.properties
+
       - name: Flutter Build Release Apk
         run: flutter build apk --release --split-per-abi --dart-define-from-file=pili_release.json --no-pub
 
